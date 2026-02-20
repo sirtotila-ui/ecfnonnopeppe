@@ -1,0 +1,321 @@
+'use client'
+
+import { useState } from 'react'
+import { Navigation } from '@/components/navigation'
+import { Footer } from '@/components/footer'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion'
+
+const PIZZE_CLASSICHE = [
+  { nome: 'Margherita', prezzo: '€7', desc: 'San Marzano DOP, fiordilatte, basilico fresco, olio EVO' },
+  { nome: 'Marinara', prezzo: '€6', desc: 'Pomodoro San Marzano, aglio, origano, olio extravergine' },
+  { nome: 'Napoli', prezzo: '€8', desc: 'San Marzano, fiordilatte, acciughe di Cetara, capperi, origano' },
+  { nome: 'Diavola', prezzo: '€9', desc: 'San Marzano, fiordilatte, salame piccante calabrese' },
+  { nome: 'Quattro Formaggi', prezzo: '€10', desc: 'Fiordilatte, gorgonzola DOP, parmigiano 24 mesi, fontina' },
+  { nome: 'Capricciosa', prezzo: '€10', desc: 'San Marzano, fiordilatte, prosciutto cotto, funghi, olive, carciofi' },
+]
+
+const PIZZE_SPECIALI = [
+  { nome: 'La Nonno Peppe', prezzo: '€13', desc: 'Crema di zucca, salsiccia romagnola, provola affumicata, noci', tag: 'La Nostra Firma' },
+  { nome: 'Romagnola DOC', prezzo: '€12', desc: 'Squacquerone DOP, rucola, prosciutto crudo di Parma 18 mesi' },
+  { nome: 'Ortolana del Mercato', prezzo: '€11', desc: 'Verdure di stagione grigliate, fiordilatte, pesto di basilico', tag: 'Vegetariana' },
+  { nome: 'Tartufata', prezzo: '€15', desc: 'Fiordilatte, funghi porcini, tartufo nero, crema di parmigiano', tag: 'Premium' },
+]
+
+const FAQ_ITEMS = [
+  { q: 'Dove vi trovate?', a: 'Via dei Mulini 23, nel centro storico di Rimini. A 5 minuti dalla spiaggia.' },
+  { q: 'Bisogna prenotare?', a: 'Consigliato, soprattutto il venerdì e sabato sera. Prenotate per telefono o WhatsApp.' },
+  { q: 'Fate asporto?', a: 'Sì! Chiamate o scrivete su WhatsApp, la pizza è pronta in 20 minuti.' },
+  { q: 'Avete opzioni per celiaci?', a: 'Al momento non abbiamo una linea senza glutine, ma ci stiamo lavorando.' },
+  { q: 'Il menù cambia?', a: 'Le classiche ci sono sempre. Le speciali cambiano con le stagioni e l\'ispirazione del pizzaiolo.' },
+]
+
+export default function HomePage() {
+  const [menuTab, setMenuTab] = useState<'classiche' | 'speciali'>('classiche')
+
+  return (
+    <div className="min-h-screen">
+      <Navigation />
+
+      {/* HERO */}
+      <section className="pt-28 pb-20 md:pt-36 md:pb-24 bg-[#2C1E16] text-center">
+        <div className="container mx-auto px-4">
+          <p
+            className="text-[11px] text-[#C88C3C] uppercase tracking-[0.25em] mb-4"
+            style={{ fontFamily: 'var(--font-sans), sans-serif' }}
+          >
+            PIZZERIA ARTIGIANALE · RIMINI
+          </p>
+          <h1
+            className="text-[clamp(36px,6vw,64px)] font-bold text-[#FBF6EF] leading-tight mb-6"
+            style={{ fontFamily: 'var(--font-serif), serif' }}
+          >
+            La Pizza
+            <br />
+            <span className="text-[#C88C3C] italic">Come Una Volta.</span>
+          </h1>
+          <p
+            className="text-[17px] text-[rgba(251,246,239,0.5)] max-w-[520px] mx-auto leading-[1.8] mb-10"
+            style={{ fontFamily: 'var(--font-sans), sans-serif' }}
+          >
+            Forno a legna, impasto a lunga lievitazione, ingredienti del territorio. Dal 1985, la tradizione di famiglia nel cuore di Rimini.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 mb-14">
+            <a
+              href="#prenota"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-[10px] bg-[#C88C3C] text-[#2C1E16] font-bold text-sm hover:bg-[#B87D35] transition-colors"
+            >
+              Prenota il Tavolo
+            </a>
+            <a
+              href="#menu"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-[10px] border border-[rgba(251,246,239,0.15)] text-[#FBF6EF] text-sm hover:bg-white/5 transition-colors"
+            >
+              Guarda il Menù
+            </a>
+          </div>
+          <div className="flex flex-wrap justify-center gap-10 md:gap-16 text-[#FBF6EF]">
+            <div>
+              <span className="block text-2xl md:text-3xl font-bold text-[#C88C3C]" style={{ fontFamily: 'var(--font-serif), serif' }}>38</span>
+              <span className="text-sm opacity-80">Anni di Storia</span>
+            </div>
+            <div>
+              <span className="block text-2xl md:text-3xl font-bold text-[#C88C3C]" style={{ fontFamily: 'var(--font-serif), serif' }}>4.8</span>
+              <span className="text-sm opacity-80">Google</span>
+            </div>
+            <div>
+              <span className="block text-2xl md:text-3xl font-bold text-[#C88C3C]" style={{ fontFamily: 'var(--font-serif), serif' }}>72h</span>
+              <span className="text-sm opacity-80">Lievitazione</span>
+            </div>
+          </div>
+          <div className="mt-12 w-full h-[300px] rounded-2xl bg-[#3D2E24] flex items-center justify-center text-[#8B7355] text-sm">
+            [Foto forno a legna]
+          </div>
+        </div>
+      </section>
+
+      {/* LA STORIA */}
+      <section id="storia" className="py-20 md:py-28 bg-[#FBF6EF]">
+        <div className="container mx-auto px-4">
+          <p
+            className="text-[11px] text-[#C88C3C] uppercase tracking-[0.25em] mb-3"
+            style={{ fontFamily: 'var(--font-sans), sans-serif' }}
+          >
+            LA NOSTRA STORIA
+          </p>
+          <h2
+            className="text-3xl md:text-[38px] font-bold mb-10"
+            style={{ fontFamily: 'var(--font-serif), serif' }}
+          >
+            Tre Generazioni di <span className="text-[#C88C3C] italic">Passione</span>
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-10 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-[#5C4A3A] leading-relaxed" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+                Tutto è iniziato nel 1985, quando Nonno Peppe aprì il forno in Via dei Mulini con un sogno: fare la pizza come si faceva una volta. Impasto lievitato 72 ore, pomodoro San Marzano, mozzarella di bufala campana. Niente scorciatoie. Oggi, dopo tre generazioni, quella promessa è ancora qui. Ogni sera accendiamo il forno a legna, stendiamo l&apos;impasto a mano, e serviamo la stessa pizza che faceva il nonno. Solo con ingredienti migliori e la stessa passione.
+              </p>
+            </div>
+            <div className="lg:col-span-4 aspect-[4/3] rounded-xl bg-[#F5EDE0] flex items-center justify-center text-[#8B7355] text-sm">
+              [Foto Nonno Peppe]
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MENÙ */}
+      <section id="menu" className="py-20 md:py-28 bg-[#F5EDE0]">
+        <div className="container mx-auto px-4">
+          <p
+            className="text-[11px] text-[#C88C3C] uppercase tracking-[0.25em] mb-3"
+            style={{ fontFamily: 'var(--font-sans), sans-serif' }}
+          >
+            IL MENÙ
+          </p>
+          <h2
+            className="text-3xl md:text-[38px] font-bold mb-10"
+            style={{ fontFamily: 'var(--font-serif), serif' }}
+          >
+            Le Nostre <span className="text-[#C88C3C] italic">Pizze</span>
+          </h2>
+          <div className="flex gap-2 mb-12">
+            <button
+              onClick={() => setMenuTab('classiche')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-colors ${menuTab === 'classiche' ? 'bg-[#2C1E16] text-[#FBF6EF]' : 'bg-transparent border border-[#2C1E16] text-[#2C1E16] hover:bg-[#2C1E16]/5'}`}
+            >
+              Classiche
+            </button>
+            <button
+              onClick={() => setMenuTab('speciali')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-colors ${menuTab === 'speciali' ? 'bg-[#2C1E16] text-[#FBF6EF]' : 'bg-transparent border border-[#2C1E16] text-[#2C1E16] hover:bg-[#2C1E16]/5'}`}
+            >
+              Speciali della Casa
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {(menuTab === 'classiche' ? PIZZE_CLASSICHE : PIZZE_SPECIALI).map((p) => (
+              <div
+                key={p.nome}
+                className="bg-[#FBF6EF] rounded-xl p-6 shadow-sm"
+              >
+                <div className="h-[180px] rounded-lg bg-[#E8DFD2] flex items-center justify-center text-[#8B7355] text-sm mb-4">
+                  [Foto pizza]
+                </div>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    {('tag' in p && p.tag) && (
+                      <span className="text-[10px] uppercase tracking-wider text-[#C88C3C] font-medium block mb-1">
+                        {(p as { tag?: string }).tag}
+                      </span>
+                    )}
+                    <h3 className="text-lg font-bold text-[#2C1E16]" style={{ fontFamily: 'var(--font-serif), serif' }}>
+                      {p.nome}
+                    </h3>
+                  </div>
+                  <span className="text-lg font-bold text-[#C88C3C] shrink-0" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+                    {p.prezzo}
+                  </span>
+                </div>
+                <p className="text-[13px] text-[#8B7355] mt-2" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+                  {p.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SPECIALITÀ / PERCHÉ */}
+      <section className="py-20 md:py-28 bg-[#2C1E16] text-[#FBF6EF]">
+        <div className="container mx-auto px-4">
+          <h2
+            className="text-3xl md:text-4xl font-bold text-center mb-14"
+            style={{ fontFamily: 'var(--font-serif), serif' }}
+          >
+            Perché Da Nonno Peppe
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { icon: '🔥', title: 'Forno a Legna', text: 'Cotto a 450°C nel forno a legna alimentato con legno di quercia' },
+              { icon: '⏱️', title: 'Lievitazione 72h', text: "L'impasto riposa 72 ore per una pizza leggera e digeribile" },
+              { icon: '🌾', title: 'Ingredienti DOP', text: 'San Marzano, bufala campana, parmigiano 24 mesi, olio del frantoio' },
+              { icon: '👐', title: 'Fatto a Mano', text: 'Ogni pizza è stesa a mano, mai con il mattarello, come tradizione comanda' },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl p-6 border border-[rgba(251,246,239,0.08)] bg-[rgba(251,246,239,0.04)]"
+              >
+                <span className="text-2xl mb-3 block">{item.icon}</span>
+                <h3 className="text-lg font-bold mb-2" style={{ fontFamily: 'var(--font-serif), serif' }}>{item.title}</h3>
+                <p className="text-sm text-[rgba(251,246,239,0.8)] leading-relaxed" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RECENSIONI */}
+      <section id="recensioni" className="py-20 md:py-28 bg-[#FBF6EF]">
+        <div className="container mx-auto px-4">
+          <h2
+            className="text-3xl md:text-4xl font-bold text-[#2C1E16] text-center mb-14"
+            style={{ fontFamily: 'var(--font-serif), serif' }}
+          >
+            Cosa Dicono i Nostri Clienti
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { stars: 5, text: 'La pizza più buona che abbia mai mangiato a Rimini. L\'impasto è leggero come una nuvola e gli ingredienti sono eccezionali. Si sente la differenza.', author: 'Marco T.', source: 'Google' },
+              { stars: 5, text: 'Ambiente familiare, pizza pazzesca. La Nonno Peppe con la crema di zucca è da provare assolutamente. Ci torniamo ogni settimana.', author: 'Giulia R.', source: 'TripAdvisor' },
+              { stars: 5, text: 'Finalmente una pizzeria dove si mangia come una volta. Niente fronzoli, solo pizza fatta bene con ingredienti veri. Bravi.', author: 'Alessandro M.', source: 'Google' },
+            ].map((r, i) => (
+              <div key={i} className="bg-[#F5EDE0] rounded-xl p-7">
+                <p className="text-[#C88C3C] text-sm mb-2">★★★★★</p>
+                <p className="text-[#5C4A3A] leading-relaxed mb-4" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>&ldquo;{r.text}&rdquo;</p>
+                <p className="text-sm text-[#8B7355]">{r.author}, {r.source}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ORDINA / ASPORTO */}
+      <section id="ordina" className="py-20 md:py-28 bg-[#F5EDE0]">
+        <div className="container mx-auto px-4 flex justify-center">
+          <div className="w-full max-w-[600px] bg-[#2C1E16] rounded-2xl p-10 md:p-12 text-center text-[#FBF6EF]">
+            <span className="text-[11px] text-[#C88C3C] uppercase tracking-[0.2em] font-medium">ASPORTO</span>
+            <h2
+              className="text-2xl md:text-3xl font-bold mt-2 mb-4"
+              style={{ fontFamily: 'var(--font-serif), serif' }}
+            >
+              Portati Nonno Peppe a Casa
+            </h2>
+            <p className="text-[rgba(251,246,239,0.85)] mb-6" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+              Chiama o scrivi su WhatsApp per ordinare. Pronto in 20 minuti.
+            </p>
+            <ul className="text-sm text-left space-y-2 mb-8 text-[rgba(251,246,239,0.9)]" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+              <li>· Ordina per telefono o WhatsApp</li>
+              <li>· Pronto in 20 minuti</li>
+              <li>· Ritiro al locale</li>
+            </ul>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="https://wa.me/390541785432"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center px-6 py-3 rounded-lg bg-[#C88C3C] text-[#2C1E16] font-bold text-sm hover:bg-[#B87D35] transition-colors"
+              >
+                Ordina su WhatsApp
+              </a>
+              <a
+                href="tel:0541785432"
+                className="inline-flex justify-center px-6 py-3 rounded-lg border border-[#C88C3C] text-[#FBF6EF] text-sm hover:bg-[#C88C3C]/10 transition-colors"
+              >
+                Chiama 0541 785432
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRENOTA (anchor per CTA) */}
+      <section id="prenota" className="py-16 bg-[#FBF6EF]">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-[#5C4A3A] mb-4" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+            Prenota un tavolo: <a href="tel:0541785432" className="text-[#C88C3C] font-medium hover:underline">0541 785432</a> · <a href="mailto:info@danonnopeppe.it" className="text-[#C88C3C] font-medium hover:underline">info@danonnopeppe.it</a>
+          </p>
+          <p className="text-sm text-[#8B7355]">Mar–Dom 18:30–23:30 · Lunedì chiuso</p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 md:py-28 bg-[#FBF6EF]">
+        <div className="container mx-auto px-4 max-w-2xl">
+          <h2
+            className="text-3xl font-bold text-[#2C1E16] mb-10"
+            style={{ fontFamily: 'var(--font-serif), serif' }}
+          >
+            Domande frequenti
+          </h2>
+          <Accordion type="single" collapsible className="w-full">
+            {FAQ_ITEMS.map((faq, i) => (
+              <AccordionItem key={i} value={`faq-${i}`} className="border-[rgba(44,30,22,0.08)]">
+                <AccordionTrigger className="text-left text-[#2C1E16] font-medium py-4 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-[#5C4A3A] pb-4" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  )
+}
