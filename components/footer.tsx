@@ -68,7 +68,7 @@ export function Footer() {
             © 2026 Da Nonno Peppe — Via dei Mulini 23, Rimini
           </p>
           <p className="text-[11px] mt-2" style={{ color: 'rgba(251,246,239,0.25)', fontFamily: 'var(--font-sans), sans-serif' }}>
-            Sito realizzato da{' '}
+            Questo sito è un esempio di{' '}
             <a href="https://ecfmedia.it" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
               ECF Media
             </a>

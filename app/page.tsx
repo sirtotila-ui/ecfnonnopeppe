@@ -11,12 +11,12 @@ import {
 } from '@/components/ui/accordion'
 
 const PIZZE_CLASSICHE = [
-  { nome: 'Margherita', prezzo: '€7', desc: 'San Marzano DOP, fiordilatte, basilico fresco, olio EVO' },
-  { nome: 'Marinara', prezzo: '€6', desc: 'Pomodoro San Marzano, aglio, origano, olio extravergine' },
-  { nome: 'Napoli', prezzo: '€8', desc: 'San Marzano, fiordilatte, acciughe di Cetara, capperi, origano' },
-  { nome: 'Diavola', prezzo: '€9', desc: 'San Marzano, fiordilatte, salame piccante calabrese' },
-  { nome: 'Quattro Formaggi', prezzo: '€10', desc: 'Fiordilatte, gorgonzola DOP, parmigiano 24 mesi, fontina' },
-  { nome: 'Capricciosa', prezzo: '€10', desc: 'San Marzano, fiordilatte, prosciutto cotto, funghi, olive, carciofi' },
+  { nome: 'Margherita', prezzo: '€7', desc: 'San Marzano DOP, fiordilatte, basilico fresco, olio EVO', image: '/pizza-margherita.png' },
+  { nome: 'Marinara', prezzo: '€6', desc: 'Pomodoro San Marzano, aglio, origano, olio extravergine', image: '/pizza-marinara.png' },
+  { nome: 'Napoli', prezzo: '€8', desc: 'San Marzano, fiordilatte, acciughe di Cetara, capperi, origano', image: '/pizza-napoli.png' },
+  { nome: 'Diavola', prezzo: '€9', desc: 'San Marzano, fiordilatte, salame piccante calabrese', image: '/pizza-diavola.png' },
+  { nome: 'Quattro Formaggi', prezzo: '€10', desc: 'Fiordilatte, gorgonzola DOP, parmigiano 24 mesi, fontina', image: '/pizza-quattro-formaggi.png' },
+  { nome: 'Capricciosa', prezzo: '€10', desc: 'San Marzano, fiordilatte, prosciutto cotto, funghi, olive, carciofi', image: '/pizza-capricciosa.png' },
 ]
 
 const PIZZE_SPECIALI = [
@@ -42,7 +42,7 @@ export default function HomePage() {
       <Navigation />
 
       {/* HERO */}
-      <section className="pt-28 pb-20 md:pt-36 md:pb-24 bg-[#2C1E16] text-center">
+      <section className="pt-28 pb-20 md:pt-36 md:pb-24 bg-gradient-to-b from-[#2C1E16] to-[#35281f] text-center">
         <div className="container mx-auto px-4">
           <p
             className="text-[11px] text-[#C88C3C] uppercase tracking-[0.25em] mb-4"
@@ -92,14 +92,18 @@ export default function HomePage() {
               <span className="text-sm opacity-80">Lievitazione</span>
             </div>
           </div>
-          <div className="mt-12 w-full h-[300px] rounded-2xl bg-[#3D2E24] flex items-center justify-center text-[#8B7355] text-sm">
-            [Foto forno a legna]
+          <div className="mt-12 w-full h-[300px] rounded-2xl overflow-hidden relative">
+            <img
+              src="/nonno-peppe.png"
+              alt="Nonno Peppe al forno"
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>
 
       {/* LA STORIA */}
-      <section id="storia" className="py-20 md:py-28 bg-[#FBF6EF]">
+      <section id="storia" className="py-20 md:py-28 bg-gradient-to-b from-[#FBF6EF] to-[#F7F1E8]">
         <div className="container mx-auto px-4">
           <p
             className="text-[11px] text-[#C88C3C] uppercase tracking-[0.25em] mb-3"
@@ -113,21 +117,16 @@ export default function HomePage() {
           >
             Tre Generazioni di <span className="text-[#C88C3C] italic">Passione</span>
           </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-10 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-[#5C4A3A] leading-relaxed" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
-                Tutto è iniziato nel 1985, quando Nonno Peppe aprì il forno in Via dei Mulini con un sogno: fare la pizza come si faceva una volta. Impasto lievitato 72 ore, pomodoro San Marzano, mozzarella di bufala campana. Niente scorciatoie. Oggi, dopo tre generazioni, quella promessa è ancora qui. Ogni sera accendiamo il forno a legna, stendiamo l&apos;impasto a mano, e serviamo la stessa pizza che faceva il nonno. Solo con ingredienti migliori e la stessa passione.
-              </p>
-            </div>
-            <div className="lg:col-span-4 aspect-[4/3] rounded-xl bg-[#F5EDE0] flex items-center justify-center text-[#8B7355] text-sm">
-              [Foto Nonno Peppe]
-            </div>
+          <div className="max-w-3xl">
+            <p className="text-[#5C4A3A] leading-relaxed" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
+              Tutto è iniziato nel 1985, quando Nonno Peppe aprì il forno in Via dei Mulini con un sogno: fare la pizza come si faceva una volta. Impasto lievitato 72 ore, pomodoro San Marzano, mozzarella di bufala campana. Niente scorciatoie. Oggi, dopo tre generazioni, quella promessa è ancora qui. Ogni sera accendiamo il forno a legna, stendiamo l&apos;impasto a mano, e serviamo la stessa pizza che faceva il nonno. Solo con ingredienti migliori e la stessa passione.
+            </p>
           </div>
         </div>
       </section>
 
       {/* MENÙ */}
-      <section id="menu" className="py-20 md:py-28 bg-[#F5EDE0]">
+      <section id="menu" className="py-20 md:py-28 bg-gradient-to-br from-[#F5EDE0] via-[#F8F1E6] to-[#FBF6EF]">
         <div className="container mx-auto px-4">
           <p
             className="text-[11px] text-[#C88C3C] uppercase tracking-[0.25em] mb-3"
@@ -161,8 +160,12 @@ export default function HomePage() {
                 key={p.nome}
                 className="bg-[#FBF6EF] rounded-xl p-6 shadow-sm"
               >
-                <div className="h-[180px] rounded-lg bg-[#E8DFD2] flex items-center justify-center text-[#8B7355] text-sm mb-4">
-                  [Foto pizza]
+                <div className="h-[180px] rounded-lg overflow-hidden bg-[#E8DFD2] flex items-center justify-center mb-4">
+                  {'image' in p && p.image ? (
+                    <img src={p.image} alt={p.nome} className="w-full h-full object-cover" />
+                  ) : (
+                    <span className="text-[#8B7355] text-sm">[Foto pizza]</span>
+                  )}
                 </div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -189,7 +192,7 @@ export default function HomePage() {
       </section>
 
       {/* SPECIALITÀ / PERCHÉ */}
-      <section className="py-20 md:py-28 bg-[#2C1E16] text-[#FBF6EF]">
+      <section className="py-20 md:py-28 bg-gradient-to-t from-[#2C1E16] to-[#3d2e24] text-[#FBF6EF]">
         <div className="container mx-auto px-4">
           <h2
             className="text-3xl md:text-4xl font-bold text-center mb-14"
@@ -218,7 +221,7 @@ export default function HomePage() {
       </section>
 
       {/* RECENSIONI */}
-      <section id="recensioni" className="py-20 md:py-28 bg-[#FBF6EF]">
+      <section id="recensioni" className="py-20 md:py-28 bg-gradient-to-b from-[#FBF6EF] via-[#F7F0E7] to-[#FBF6EF]">
         <div className="container mx-auto px-4">
           <h2
             className="text-3xl md:text-4xl font-bold text-[#2C1E16] text-center mb-14"
@@ -243,7 +246,7 @@ export default function HomePage() {
       </section>
 
       {/* ORDINA / ASPORTO */}
-      <section id="ordina" className="py-20 md:py-28 bg-[#F5EDE0]">
+      <section id="ordina" className="py-20 md:py-28 bg-gradient-to-bl from-[#F0E8DD] via-[#F5EDE0] to-[#FBF6EF]">
         <div className="container mx-auto px-4 flex justify-center">
           <div className="w-full max-w-[600px] bg-[#2C1E16] rounded-2xl p-10 md:p-12 text-center text-[#FBF6EF]">
             <span className="text-[11px] text-[#C88C3C] uppercase tracking-[0.2em] font-medium">ASPORTO</span>
@@ -282,7 +285,7 @@ export default function HomePage() {
       </section>
 
       {/* PRENOTA (anchor per CTA) */}
-      <section id="prenota" className="py-16 bg-[#FBF6EF]">
+      <section id="prenota" className="py-16 bg-gradient-to-b from-[#F5EDE0] to-[#FBF6EF]">
         <div className="container mx-auto px-4 text-center">
           <p className="text-[#5C4A3A] mb-4" style={{ fontFamily: 'var(--font-sans), sans-serif' }}>
             Prenota un tavolo: <a href="tel:0541785432" className="text-[#C88C3C] font-medium hover:underline">0541 785432</a> · <a href="mailto:info@danonnopeppe.it" className="text-[#C88C3C] font-medium hover:underline">info@danonnopeppe.it</a>
@@ -292,7 +295,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-28 bg-[#FBF6EF]">
+      <section className="py-20 md:py-28 bg-gradient-to-b from-[#FBF6EF] to-[#F3EBE0]">
         <div className="container mx-auto px-4 max-w-2xl">
           <h2
             className="text-3xl font-bold text-[#2C1E16] mb-10"
