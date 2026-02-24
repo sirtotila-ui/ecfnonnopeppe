@@ -27,11 +27,11 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <Phone className="h-4 w-4 mt-0.5 flex-shrink-0 text-[#C88C3C]" />
-                <a href="tel:0541785432" className="hover:text-[#C88C3C] transition-colors">0541 785432</a>
+                <a href="tel:3664400722" className="hover:text-[#C88C3C] transition-colors">366 440 0722</a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="h-4 w-4 mt-0.5 flex-shrink-0 text-[#C88C3C]" />
-                <a href="mailto:info@danonnopeppe.it" className="hover:text-[#C88C3C] transition-colors">info@danonnopeppe.it</a>
+                <a href="mailto:info@ecfmedia.it" className="hover:text-[#C88C3C] transition-colors">info@ecfmedia.it</a>
               </li>
             </ul>
           </div>
