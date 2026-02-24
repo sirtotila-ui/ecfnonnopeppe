@@ -55,7 +55,19 @@ export default function HomePage() {
       <Navigation />
 
       {/* HERO */}
-      <RevealSection className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-24 bg-gradient-to-b from-[#2C1E16] to-[#35281f] text-center">
+      <RevealSection className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-24 text-center">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: 'url(/hero-bg.png)' }}
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to right, rgba(44,30,22,0.92) 0%, rgba(44,30,22,0.78) 45%, rgba(44,30,22,0.72) 100%)',
+          }}
+          aria-hidden
+        />
         <div className="hero-mesh" aria-hidden="true">
           <div className="hero-blob hero-blob-1" />
           <div className="hero-blob hero-blob-2" />
